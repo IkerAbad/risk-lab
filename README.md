@@ -1,8 +1,12 @@
 # risk-lab
 
+[![CI](https://github.com/IkerAbad/risk-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/IkerAbad/risk-lab/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/var-cvar.svg)](https://pypi.org/project/var-cvar/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 One-day Value at Risk (VaR) and Conditional Value at Risk (CVaR) for a fixed
 three-asset portfolio, with rolling backtests at 95% and 99%, coverage tests
 and a reproducible data snapshot.
+
+Headline result. On a fixed 50% SPY, 35% TLT, 15% GLD portfolio (2,012 rolling one-day forecasts, 2018-11-19 to 2026-11-20), the 95% VaR of all three methods has about the right number of violations: 120 for historical simulation and 114 for the normal models, against 100.6 expected. The Kupiec test does not reject correct coverage for any method at the 5% level. The Christoffersen independence test rejects all three (p between 0.0005 and 0.0017): the violations cluster in time, for example 31 of 251 forecasts in 2022 for the historical method. No method passes all three tests. Details in the Results section.
 
 Author: Iker Abad (GitHub: [IkerAbad](https://github.com/IkerAbad))
 
