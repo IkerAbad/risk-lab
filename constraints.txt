@@ -6,7 +6,7 @@ matplotlib==3.11.2
 pytest==9.2.0
 pytest-cov==7.1.0
 hypothesis==6.177.1
-ruff==0.17.6
+ruff==0.17.8
 mypy==2.5.0
 bandit==1.9.4
 pip-audit==2.10.1
