@@ -3,7 +3,21 @@
 All notable changes to this project are documented in this file. The format
 follows Keep a Changelog and the project uses semantic versioning.
 
-## [1.1.2] - 2026-11-24`n`n### Fixed`n`n- `__version__` now matches the distribution version. 1.1.1 shipped with`n  `1.1.0` in the package metadata.`n`n## [1.1.1] - 2026-11-24
+## [Unreleased]
+
+### Added
+
+- Browser demo of the historical, normal and EWMA backtests for any weights of
+  the three funds.
+
+## [1.1.2] - 2026-11-24
+
+### Fixed
+
+- `__version__` now matches the distribution version. 1.1.1 shipped with
+  `1.1.0` in the package metadata.
+
+## [1.1.1] - 2026-11-24
 
 ### Changed
 
