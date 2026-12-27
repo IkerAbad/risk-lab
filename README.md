@@ -6,6 +6,8 @@ One-day Value at Risk (VaR) and Conditional Value at Risk (CVaR) for a fixed
 three-asset portfolio, with rolling backtests at 95% and 99%, coverage tests
 and a reproducible data snapshot.
 
+**[Try it in the browser](https://ikerabad.github.io/risk-lab/)**: change the portfolio and see on which days its loss passed the VaR of each model.
+
 Headline result. On a fixed 50% SPY, 35% TLT, 15% GLD portfolio (2,012 rolling one-day forecasts, 2018-11-19 to 2026-11-20), the 95% VaR of all three methods has about the right number of violations: 120 for historical simulation and 114 for the normal models, against 100.6 expected. The Kupiec test does not reject correct coverage for any method at the 5% level. The Christoffersen independence test rejects all three (p between 0.0005 and 0.0017): the violations cluster in time, for example 31 of 251 forecasts in 2022 for the historical method. No method passes all three tests. Details in the Results section.
 
 Author: Iker Abad (GitHub: [IkerAbad](https://github.com/IkerAbad))
@@ -73,6 +75,7 @@ risk-lab/
 │   ├── data_quality.py
 │   ├── mutation_smoke.py
 │   ├── update_checksums.py
+│   ├── build_web.py
 │   └── check_all.py
 ├── src/risk_lab/
 │   ├── data.py
@@ -97,12 +100,16 @@ risk-lab/
 │   ├── test_scripts.py
 │   ├── test_properties.py
 │   ├── test_packaging.py
-│   └── test_docs.py
+│   ├── test_docs.py
+│   └── web/
+│       └── test_page.py
+├── web/
 ├── .github/
 │   ├── workflows/
 │   │   ├── ci.yml
 │   │   ├── codeql.yml
 │   │   ├── dependency-review.yml
+│   │   ├── pages.yml
 │   │   ├── release.yml
 │   │   └── scorecard.yml
 │   ├── CODEOWNERS
@@ -532,6 +539,24 @@ parametric 500 and adaptive historical VaR at 95%.
 
 Figure 4: mean simulated ES at 95% for the six models, with 95% moving block
 bootstrap intervals. The black markers are the model CVaR.
+
+## Browser demo
+
+The [demo](https://ikerabad.github.io/risk-lab/) opens with the 95% backtest of
+this README. Changing the weights, the level or the window runs `var.py`,
+`conditional.py` and `stats.py` in the browser with
+[Pyodide](https://pyodide.org). It covers the historical, normal and EWMA
+models. GARCH is left out because its refits take too long there.
+
+```bash
+python scripts/build_web.py
+python -m http.server -d build/web
+```
+
+`tests/web/test_page.py` checks the calculation of the page against
+`docs/sensitivity.csv`, `docs/conditional_summary.csv` and
+`docs/conditional_series_95.csv`. It then opens the page with Playwright and
+compares the numbers of the browser with the local Python.
 
 ## Documentation
 

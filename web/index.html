@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>risk-lab: when a risk model misses</title>
+    <meta
+      name="description"
+      content="Change a portfolio and see on which days its loss went past the Value at Risk of three models."
+    />
+    <meta name="theme-color" content="#080b10" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M14 18V28M24 18V36M44 18V32M52 18V25' stroke='%237db4ff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M34 18V52' stroke='%23ff8d72' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="risk-lab home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M7 9V14M12 9V18M22 9V16M26 9V12.5" /><path class="miss" d="M17 9V26" />
+          </svg>
+          <span class="brand-name">risk-lab</span>
+          <span class="brand-sub">VaR backtest</span>
+        </a>
+        <a class="repo-link" href="https://github.com/IkerAbad/risk-lab">Source on GitHub</a>
+      </header>
+
+      <main>
+        <section class="hero">
+          <h1>The misses come together</h1>
+          <p>
+            Value at Risk is a limit that a daily loss should pass only rarely:
+            <span id="rarely"></span>. A good model misses about that often, and its
+            misses do not arrive in a row. Change the portfolio and look at 2020 and 2022.
+          </p>
+        </section>
+
+        <section class="panel controls" aria-label="Portfolio">
+          <div id="weights"></div>
+          <fieldset>
+            <legend>Confidence</legend>
+            <label><input type="radio" name="level" value="0.95" checked /> 95%</label>
+            <label><input type="radio" name="level" value="0.99" /> 99%</label>
+          </fieldset>
+          <label class="window">
+            <span>Days each estimate looks back</span>
+            <select id="window">
+              <option>250</option>
+              <option selected>500</option>
+              <option>750</option>
+            </select>
+          </label>
+          <button id="reset" class="ghost-button" type="button">Reset</button>
+        </section>
+
+        <section class="panel chart-panel" aria-label="Daily returns">
+          <div class="chart-head">
+            <p id="readout"></p>
+            <div id="years" role="group" aria-label="Period"></div>
+          </div>
+          <canvas id="chart" tabindex="0" role="img"></canvas>
+          <p id="status" role="status"></p>
+        </section>
+
+        <section class="panel models" aria-label="Models" id="models"></section>
+
+        <section class="about">
+          <p>
+            Each strip above marks every miss from the first forecast to the last. The tests
+            use the whole period and call a result unusual when its p-value is below 5%. The
+            first is Kupiec's test and the second is Christoffersen's.
+          </p>
+          <p>
+            <b>EWMA</b> gives more weight to recent days, so it reacts faster than the two
+            models that treat every day of the window alike. The repository also tests GARCH,
+            which takes too long to fit here. Its results are in the README.
+          </p>
+          <p>
+            The prices are daily adjusted closes of SPY, TLT and GLD from November 2016 to
+            November 2026. The first result is computed when the page is built. Any change
+            runs the repository's Python code in your browser with Pyodide.
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
