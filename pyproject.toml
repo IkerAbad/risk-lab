@@ -58,6 +58,8 @@ risk_lab = ["py.typed"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+# The page tests need a browser and run in pages.yml.
+norecursedirs = ["web"]
 
 [tool.ruff]
 line-length = 100
