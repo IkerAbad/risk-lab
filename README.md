@@ -808,6 +808,8 @@ OpenSSF Scorecard run as separate workflows.
   the `py.typed` marker and runs the full test suite against the installed
   wheel.
 - A dependency audit job runs `pip-audit` on the development environment.
+  It skips CVE-2026-137940 only while Pillow 13.0.0 is installed, because there
+  is no fixed release yet. Pillow comes with Matplotlib.
 - Property-based tests cover the numerical invariants: CVaR is at least VaR,
   VaR is monotone in the confidence level, the empirical VaR is the negative
   quantile and every p-value is a probability.
